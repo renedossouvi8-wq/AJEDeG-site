@@ -1,0 +1,1210 @@
+/* =========================================================
+   AJEDeG — FEUILLE DE STYLE PRINCIPALE
+   VERSION PROPRE ET UNIFIÉE
+   ========================================================= */
+
+
+/* =========================================================
+1. RÉGLAGES GÉNÉRAUX
+   ========================================================= */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #333333;
+    background: #ffffff;
+    line-height: 1.6;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+a {
+    text-decoration: none;
+}
+
+p {
+    margin-top: 0;
+    margin-bottom: 10px;
+    line-height: 1.65;
+}
+
+
+/* =========================================================
+2. CONTENEURS
+   ========================================================= */
+
+.container {
+    width: 90%;
+    max-width: 1150px;
+    margin: 0 auto;
+}
+
+.narrow {
+    max-width: 850px;
+}
+
+.center {
+    text-align: center;
+}
+
+
+/* =========================================================
+3. EN-TÊTE
+   ========================================================= */
+
+.header {
+    background: #ffffff;
+    border-bottom: 1px solid #e5e5e5;
+    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.04);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-container {
+    min-height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+
+/* ---------- LOGO ---------- */
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #155e3b;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.logo img {
+    width: 58px;
+    height: 58px;
+    object-fit: contain;
+    display: block;
+}
+
+.logo span {
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+
+/* ---------- NAVIGATION ---------- */
+
+.navigation {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.navigation a {
+    position: relative;
+    color: #333333;
+    font-size: 0.92rem;
+    font-weight: 600;
+    padding: 6px 0;
+    transition: color 0.2s ease;
+}
+
+.navigation a:hover,
+.navigation a.active {
+    color: #155e3b;
+}
+
+.navigation a.active::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -5px;
+    height: 2px;
+    background: #d49a00;
+    border-radius: 2px;
+}
+
+
+/* ---------- BOUTON MENU MOBILE ---------- */
+
+.menu-toggle {
+    display: none;
+    border: none;
+    background: none;
+    font-size: 1.8rem;
+    cursor: pointer;
+    color: #155e3b;
+    padding: 4px 8px;
+}
+
+
+/* =========================================================
+4. GRANDE BANNIÈRE / HERO DES PAGES
+   ========================================================= */
+
+.page-hero {
+    position: relative;
+    background-image: url("../images/gbeze/gbeze6.jpeg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 450px;
+    padding: 85px 20px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+}
+
+.page-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 0;
+}
+
+.page-hero .container {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+}
+
+.page-hero .hero-label {
+    color: #f0c44c;
+    font-size: 0.98rem;
+    font-weight: 700;
+    line-height: 1.5;
+    margin: 0 0 10px;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
+}
+
+.page-hero h1 {
+    color: #ffffff;
+    font-size: 3rem;
+    font-weight: 800;
+    line-height: 1.15;
+    margin: 0 0 16px;
+    text-shadow:
+        0 2px 6px rgba(0, 0, 0, 0.65),
+        0 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+.page-hero .hero-text {
+    color: #ffffff;
+    font-size: 1.08rem;
+    font-weight: 400;
+    line-height: 1.65;
+    max-width: 800px;
+    margin: 0 auto 25px;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
+}
+
+
+/* =========================================================
+5. BOUTONS DU HERO
+   ========================================================= */
+
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 22px;
+}
+
+.page-hero .hero-buttons a {
+    display: inline-block;
+    padding: 11px 22px;
+    border-radius: 6px;
+    font-size: 0.98rem;
+    font-weight: 700;
+    transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        transform 0.2s ease,
+        border-color 0.2s ease;
+    text-decoration: none;
+}
+
+.page-hero .hero-buttons .btn {
+    background: #155e3b;
+    color: #ffffff;
+    border: 1px solid #155e3b;
+}
+
+.page-hero .hero-buttons .btn:hover {
+    background: #0f482d;
+    border-color: #0f482d;
+    transform: translateY(-2px);
+}
+
+.page-hero .hero-buttons .btn-secondary {
+    background: rgba(0, 0, 0, 0.32);
+    color: #ffffff;
+    border: 1px solid #ffffff;
+}
+
+.page-hero .hero-buttons .btn-secondary:hover {
+    background: #ffffff;
+    color: #155e3b;
+    transform: translateY(-2px);
+}
+
+
+/* =========================================================
+6. SECTIONS
+   ========================================================= */
+
+.section {
+    padding: 54px 0;
+}
+
+.section-light {
+    background: #f7f9f8;
+    padding: 52px 0;
+}
+
+.section-heading {
+    margin-bottom: 26px;
+}
+
+.section-heading.center {
+    text-align: center;
+}
+
+.section-label {
+    color: #b88400;
+    font-weight: 700;
+    font-size: 0.88rem;
+    margin: 0 0 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.section-title {
+    color: #155e3b;
+    font-size: 1.9rem;
+    line-height: 1.25;
+    margin: 5px 0 12px;
+}
+
+.section-intro {
+    max-width: 800px;
+    margin: 0 auto 15px;
+    color: #555555;
+}
+
+
+/* =========================================================
+7. PRÉSENTATION
+   ========================================================= */
+
+.presentation-grid {
+    display: grid;
+    grid-template-columns: 1fr 0.9fr;
+    align-items: center;
+    gap: 38px;
+}
+
+.presentation-text p {
+    margin-bottom: 10px;
+    color: #444444;
+}
+
+.presentation-text p:last-of-type {
+    margin-bottom: 12px;
+}
+
+.presentation-text h2,
+.presentation-text h3 {
+    margin-top: 14px;
+    margin-bottom: 8px;
+    color: #155e3b;
+}
+
+.presentation-image {
+    text-align: center;
+}
+
+.presentation-image img {
+    width: 100%;
+    max-width: 480px;
+    height: 300px;
+    object-fit: cover;
+    display: block;
+    margin: 0 auto;
+    border-radius: 10px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+}
+
+
+/* =========================================================
+8. BOUTONS GÉNÉRAUX
+   ========================================================= */
+
+.btn {
+    display: inline-block;
+    background: #155e3b;
+    color: #ffffff;
+    padding: 10px 18px;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    border: 1px solid #155e3b;
+    cursor: pointer;
+    transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.btn:hover {
+    background: #0f482d;
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: #155e3b;
+}
+
+.btn-secondary:hover {
+    background: #155e3b;
+    color: #ffffff;
+}
+
+.text-link {
+    display: inline-block;
+    margin-top: 8px;
+    color: #155e3b;
+    font-weight: 600;
+}
+
+.text-link:hover {
+    color: #0f482d;
+    text-decoration: underline;
+}
+
+.section-action {
+    text-align: center;
+    margin-top: 24px;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+
+/* =========================================================
+9. CARTES
+   ========================================================= */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.card {
+    background: #ffffff;
+    border: 1px solid #e7ece9;
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 7px 18px rgba(0, 0, 0, 0.10);
+}
+
+.card-content {
+    padding: 18px 20px;
+    flex: 1 1 auto;
+}
+
+.card-content h3 {
+    color: #155e3b;
+    font-size: 1.18rem;
+    line-height: 1.3;
+    margin: 0 0 8px;
+}
+
+.card-content p {
+    color: #555555;
+    line-height: 1.6;
+    margin-bottom: 8px;
+}
+
+.card-content p:last-child {
+    margin-bottom: 0;
+}
+
+.card-content .text-link {
+    margin-top: 10px;
+    font-size: 0.95rem;
+}
+
+
+/* =========================================================
+10. IMAGES DES CARTES
+   ========================================================= */
+
+.card-image {
+    width: 100%;
+    background: #f3f6f4;
+    overflow: hidden;
+    text-align: center;
+    border-top: 1px solid #eeeeee;
+}
+
+.card-image img {
+    width: 100%;
+    height: 240px;
+    display: block;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.card:hover .card-image img {
+    transform: scale(1.03);
+}
+
+
+/* =========================================================
+11. CARTES SIMPLES
+   ========================================================= */
+
+.simple-card {
+    padding: 18px 20px;
+}
+
+.card-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f1f7f3;
+    border-radius: 50%;
+    font-size: 1.45rem;
+    margin-bottom: 12px;
+}
+
+.simple-card h3 {
+    color: #155e3b;
+    font-size: 1.15rem;
+    line-height: 1.3;
+    margin: 0 0 8px;
+}
+
+.simple-card p {
+    color: #555555;
+    line-height: 1.6;
+    margin-bottom: 6px;
+}
+
+
+/* =========================================================
+12. BLOC MISE EN AVANT / POURQUOI AJEDeG
+   ========================================================= */
+
+.highlight {
+    display: grid;
+    grid-template-columns: 1fr 0.9fr;
+    align-items: center;
+    gap: 35px;
+    background: #ffffff;
+    border: 1px solid #e7ece9;
+    border-radius: 10px;
+    padding: 24px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+}
+
+.highlight-image {
+    text-align: center;
+}
+
+.highlight-image img {
+    width: 100%;
+    max-width: 430px;
+    height: 280px;
+    object-fit: cover;
+    display: block;
+    margin: 0 auto;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    transition: transform 0.25s ease;
+}
+
+.highlight-image img:hover {
+    transform: scale(1.02);
+}
+
+.highlight-content {
+    padding: 5px 0;
+}
+
+.highlight-content h2 {
+    color: #155e3b;
+    font-size: 1.8rem;
+    line-height: 1.3;
+    margin: 5px 0 12px;
+}
+
+.highlight-content p {
+    color: #4f4f4f;
+    line-height: 1.65;
+    margin-bottom: 10px;
+}
+
+.highlight-content .btn {
+    margin-top: 12px;
+}
+
+
+/* =========================================================
+13. ACCENTS VISUELS DANS LES SECTIONS CLAIRES
+   ========================================================= */
+
+.section-light .simple-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.section-light .simple-card::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 4px;
+    height: 100%;
+    background: #d49a00;
+}
+
+.section-light .card-icon {
+    background: #fff8df;
+}
+
+
+/* =========================================================
+14. SECTION NOUS SOUTENIR
+   ========================================================= */
+
+.support-section {
+    position: relative;
+    overflow: hidden;
+    padding: 50px 0;
+    background: #eef6f1;
+    border-top: 1px solid #e0ebe4;
+    border-bottom: 1px solid #e0ebe4;
+}
+
+.support-section::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 5px;
+    height: 100%;
+    background: #d49a00;
+}
+
+.support-section .section-heading {
+    max-width: 760px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.support-section .section-title {
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+.support-section .section-intro {
+    color: #555555;
+    line-height: 1.65;
+}
+
+.support-section .btn {
+    padding: 11px 22px;
+    font-size: 0.98rem;
+}
+
+
+/* =========================================================
+15. FAMILLES DE GBÉZÉ
+   ========================================================= */
+
+.family-grid,
+.familles-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    width: 100%;
+    max-width: 1000px;
+    margin: 25px auto 0;
+}
+
+.family-card,
+.famille-card {
+    background: #ffffff;
+    border: 1px solid #e5ebe7;
+    border-radius: 9px;
+    padding: 18px 12px;
+    text-align: center;
+    color: #155e3b;
+    font-weight: 700;
+    font-size: 0.98rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.family-card:hover,
+.famille-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+}
+
+.famille-card {
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* =========================================================
+16. HAMEAUX DE GBÉZÉ
+   ========================================================= */
+
+.hamlet-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    max-width: 900px;
+    margin: 25px auto 0;
+}
+
+.hamlet-card {
+    background: #f1f7f3;
+    border: 1px solid #dfe9e3;
+    border-radius: 9px;
+    padding: 18px;
+    text-align: center;
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.hamlet-card h3 {
+    margin: 0;
+    color: #155e3b;
+    font-size: 1.05rem;
+}
+
+.hamlet-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.07);
+}
+
+
+/* =========================================================
+17. COMMUNAUTÉ UNIE
+   ========================================================= */
+
+.community-box {
+    background: #f1f7f3;
+    border-left: 5px solid #155e3b;
+    border-radius: 10px;
+    padding: 28px 30px;
+    display: flex;
+    align-items: flex-start;
+    gap: 22px;
+}
+
+.community-icon {
+    width: 52px;
+    height: 52px;
+    min-width: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff8df;
+    border-radius: 50%;
+    font-size: 1.6rem;
+}
+
+.community-content h2 {
+    color: #155e3b;
+    margin: 3px 0 12px;
+    font-size: 1.65rem;
+    line-height: 1.3;
+}
+
+.community-content p {
+    color: #4f4f4f;
+    margin-bottom: 10px;
+    line-height: 1.65;
+}
+
+.community-content p:last-child {
+    margin-bottom: 0;
+}
+
+
+/* =========================================================
+17B. FORMULAIRE DE CONTACT
+   ========================================================= */
+
+.contact-form {
+    background: #ffffff;
+    border: 1px solid #e5ebe7;
+    border-radius: 10px;
+    padding: 26px 28px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.contact-form label {
+    font-weight: 700;
+    color: #155e3b;
+    font-size: 0.95rem;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1px solid #cfd9d3;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 0.96rem;
+    color: #333333;
+    background: #ffffff;
+    margin-bottom: 6px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    outline: none;
+    border-color: #155e3b;
+    box-shadow: 0 0 0 3px rgba(21, 94, 59, 0.12);
+}
+
+.contact-form textarea {
+    resize: vertical;
+    min-height: 130px;
+}
+
+.contact-form .btn {
+    align-self: flex-start;
+    margin-top: 6px;
+}
+
+
+/* =========================================================
+18. PIED DE PAGE
+   ========================================================= */
+
+.footer {
+    background: #123d2a;
+    color: #ffffff;
+    padding: 34px 0 0;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    gap: 30px;
+    padding-bottom: 28px;
+}
+
+.footer-column {
+    display: flex;
+    flex-direction: column;
+}
+
+.footer h3,
+.footer-column h3 {
+    position: relative;
+    display: inline-block;
+    width: fit-content;
+    margin: 0 0 15px;
+    padding-bottom: 6px;
+    color: #ffffff;
+    font-size: 1.05rem;
+}
+
+.footer h3::after,
+.footer-column h3::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 28px;
+    height: 2px;
+    background: #d49a00;
+}
+
+.footer p {
+    color: rgba(255, 255, 255, 0.88);
+    margin-bottom: 6px;
+}
+
+.footer a {
+    display: block;
+    color: #ffffff;
+    margin-bottom: 8px;
+    opacity: 0.92;
+    transition:
+        color 0.2s ease,
+        padding-left 0.2s ease;
+}
+
+.footer a:hover {
+    color: #f0c44c;
+    padding-left: 3px;
+}
+
+.footer-motto {
+    font-weight: 600;
+    margin-top: 6px;
+    color: #f0c44c;
+}
+
+.footer-location {
+    line-height: 1.6;
+    margin-top: 10px;
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(0, 0, 0, 0.12);
+    padding: 13px 0;
+    text-align: center;
+}
+
+.footer-bottom p {
+    color: rgba(255, 255, 255, 0.78);
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+
+/* =========================================================
+19. TABLETTE
+   ========================================================= */
+
+@media (max-width: 950px) {
+
+    .navigation {
+        gap: 12px;
+    }
+
+    .navigation a {
+        font-size: 0.85rem;
+    }
+
+    .presentation-grid,
+    .highlight {
+        gap: 25px;
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px;
+    }
+
+    .family-grid,
+    .familles-grid,
+    .hamlet-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+/* =========================================================
+20. TÉLÉPHONE
+   ========================================================= */
+
+@media (max-width: 768px) {
+
+    .container {
+        width: 92%;
+    }
+
+    .nav-container {
+        min-height: 65px;
+    }
+
+    .logo img {
+        width: 48px;
+        height: 48px;
+    }
+
+    .logo span {
+        font-size: 1.15rem;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .navigation {
+        display: none;
+        position: absolute;
+        top: 65px;
+        left: 0;
+        width: 100%;
+        background: #ffffff;
+        border-top: 1px solid #e5e5e5;
+        box-shadow: 0 5px 12px rgba(0, 0, 0, 0.08);
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+        padding: 8px 5%;
+    }
+
+    .navigation.show {
+        display: flex;
+    }
+
+    .navigation a {
+        width: 100%;
+        padding: 10px 0;
+        border-bottom: 1px solid #eeeeee;
+        font-size: 0.95rem;
+    }
+
+    .navigation a:last-child {
+        border-bottom: none;
+    }
+
+    .navigation a.active::after {
+        display: none;
+    }
+
+    .page-hero {
+        min-height: 410px;
+        padding: 68px 15px;
+    }
+
+    .page-hero h1 {
+        font-size: 2.35rem;
+    }
+
+    .page-hero .hero-label {
+        font-size: 0.95rem;
+    }
+
+    .page-hero .hero-text {
+        font-size: 1rem;
+    }
+
+    .page-hero .hero-buttons {
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 18px;
+    }
+
+    .page-hero .hero-buttons a {
+        width: 100%;
+        max-width: 300px;
+        text-align: center;
+    }
+
+    .section,
+    .section-light {
+        padding: 40px 0;
+    }
+
+    .section-title {
+        font-size: 1.65rem;
+    }
+
+    .section-heading {
+        margin-bottom: 20px;
+    }
+
+    .presentation-grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .presentation-image {
+        order: 2;
+    }
+
+    .presentation-image img {
+        max-width: 100%;
+        height: 230px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .card-image img {
+        height: 210px;
+    }
+
+    .card-content,
+    .simple-card {
+        padding: 16px;
+    }
+
+    .highlight {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 18px;
+    }
+
+    .highlight-image {
+        order: 1;
+    }
+
+    .highlight-content {
+        order: 2;
+    }
+
+    .highlight-image img {
+        max-width: 100%;
+        height: 220px;
+    }
+
+    .family-grid,
+    .familles-grid,
+    .hamlet-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .family-card {
+        padding: 15px;
+    }
+
+    .community-box {
+        padding: 22px 20px;
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .community-content h2 {
+        font-size: 1.45rem;
+    }
+
+    .contact-form {
+        padding: 20px 16px;
+    }
+
+    .footer {
+        padding-top: 30px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        padding-bottom: 20px;
+    }
+}
+
+
+/* =========================================================
+21. PETITS TÉLÉPHONES
+   ========================================================= */
+
+@media (max-width: 420px) {
+
+    .page-hero {
+        min-height: 390px;
+        padding: 58px 15px;
+    }
+
+    .page-hero h1 {
+        font-size: 1.85rem;
+    }
+
+    .page-hero .hero-label {
+        font-size: 0.9rem;
+    }
+
+    .page-hero .hero-text {
+        font-size: 0.95rem;
+    }
+
+    .section-title {
+        font-size: 1.5rem;
+    }
+
+    .presentation-image img {
+        height: 210px;
+    }
+
+    .highlight-image img {
+        height: 200px;
+    }
+}.article-media-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 8px;
+    padding: 0 20px 16px;
+}
+
+.article-media-grid img {
+    width: 100%;
+    height: 165px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid #e5ebe7;
+    display: block;
+}
+
+.article-video {
+    padding: 0 20px 20px;
+}
+
+.article-video video {
+    width: 100%;
+    max-height: 360px;
+    border-radius: 8px;
+    background: #000000;
+    display: block;
+}
+/* Image complète sans rognage pour l'actualité à la une */
+.card-image-full img {
+    width: 100%;
+    height: auto;
+    max-height: 550px;
+    object-fit: contain;
+    background: #f5f7f6;
+    border-radius: 8px;
+    display: block;
+}
