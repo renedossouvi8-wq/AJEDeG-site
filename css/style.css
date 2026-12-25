@@ -1208,3 +1208,79 @@ p {
     border-radius: 8px;
     display: block;
 }
+
+
+/* =========================================================
+   22. AJUSTEMENTS : ESPACES ET ICÔNES DÉCORATIVES
+   ========================================================= */
+
+/* Suppression des petites icônes décoratives */
+.card-icon,
+.community-icon {
+    display: none !important;
+}
+
+/* Réduction de la hauteur des grandes bannières */
+.page-hero {
+    min-height: 360px;
+    padding: 55px 20px;
+}
+
+/* Réduction des espaces entre les sections */
+.section,
+.section-light {
+    padding: 38px 0;
+}
+
+/* Rapprochement des titres et des contenus */
+.section-heading {
+    margin-bottom: 18px;
+}
+
+.section-title {
+    margin: 3px 0 8px;
+}
+
+.section-intro {
+    margin-bottom: 10px;
+}
+
+/* Réduction des espaces autour des boutons */
+.section-action {
+    margin-top: 16px;
+}
+
+/* Réduction des espaces dans les cartes */
+.card-content {
+    padding: 15px 18px;
+}
+
+.simple-card {
+    padding: 15px 18px;
+}
+
+/* Réduction des espaces du pied de page */
+.footer {
+    padding-top: 26px;
+}
+
+.footer-grid {
+    padding-bottom: 20px;
+}
+
+/* Réglages pour les téléphones */
+@media (max-width: 768px) {
+    .page-hero {
+        min-height: 320px;
+        padding: 40px 15px;
+    }
+
+    .section,
+    .section-light {
+        padding: 30px 0;
+    }
+
+    .section-heading {
+        margin-bottom: 15px;
+    }
+}
