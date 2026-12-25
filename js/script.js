@@ -1,3 +1,4 @@
+```javascript
 // =========================================================
 // AJEDeG — SCRIPT PRINCIPAL
 // =========================================================
@@ -40,30 +41,6 @@ if (year) {
     year.textContent = new Date().getFullYear();
 }
 
-// FORMULAIRE DE CONTACT (RETOUR VISUEL)
-const contactForm = document.getElementById("contactForm");
-
-if (contactForm) {
-    contactForm.addEventListener("submit", (event) => {
-        event.preventDefault();
-
-        const nomInput = document.getElementById("nom");
-        const nom = nomInput ? nomInput.value.trim() : "";
-
-        let feedback = contactForm.querySelector(".form-feedback");
-        if (!feedback) {
-            feedback = document.createElement("p");
-            feedback.className = "form-feedback";
-            feedback.style.marginTop = "12px";
-            feedback.style.fontWeight = "600";
-            feedback.style.color = "#155e3b";
-            contactForm.appendChild(feedback);
-        }
-
-        feedback.textContent = nom
-            ? `Merci ${nom}, votre message a bien été pris en compte localement. Pensez à renseigner l'adresse e-mail officielle de l'AJEDeG pour recevoir les messages en direct.`
-            : "Merci, votre message a bien été pris en compte localement. Pensez à renseigner l'adresse e-mail officielle de l'AJEDeG pour recevoir les messages en direct.";
-
-        contactForm.reset();
-    });
-}
+// Le formulaire de contact est maintenant laissé à FormSubmit.
+// Aucun événement ne bloque son envoi.
+```
