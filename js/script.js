@@ -1,4 +1,4 @@
-```javascript
+javascript
 // =========================================================
 // AJEDeG — SCRIPT PRINCIPAL
 // MENU MOBILE ET ANNÉE AUTOMATIQUE
@@ -55,4 +55,3 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 });
-```
