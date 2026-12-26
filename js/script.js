@@ -1,46 +1,58 @@
 ```javascript
 // =========================================================
 // AJEDeG — SCRIPT PRINCIPAL
+// MENU MOBILE ET ANNÉE AUTOMATIQUE
 // =========================================================
 
-const menuToggle = document.getElementById("menuToggle");
-const navigation = document.getElementById("navigation");
+document.addEventListener("DOMContentLoaded", function () {
 
-// MENU MOBILE
-if (menuToggle && navigation) {
-    menuToggle.addEventListener("click", () => {
-        const isOpen = navigation.classList.toggle("show");
-        menuToggle.setAttribute("aria-expanded", String(isOpen));
-    });
+    const menuToggle = document.getElementById("menuToggle");
+    const navigation = document.getElementById("navigation");
 
-    // Fermer le menu après un clic sur un lien
-    document.querySelectorAll(".navigation a").forEach((link) => {
-        link.addEventListener("click", () => {
-            navigation.classList.remove("show");
-            menuToggle.setAttribute("aria-expanded", "false");
+    // MENU MOBILE
+    if (menuToggle && navigation) {
+
+        menuToggle.addEventListener("click", function (event) {
+            event.stopPropagation();
+
+            const isOpen = navigation.classList.toggle("show");
+
+            menuToggle.setAttribute("aria-expanded", String(isOpen));
+            menuToggle.setAttribute(
+                "aria-label",
+                isOpen ? "Fermer le menu" : "Ouvrir le menu"
+            );
         });
-    });
 
-    // Fermer le menu si l'utilisateur clique en dehors de l'en-tête
-    document.addEventListener("click", (event) => {
-        if (
-            navigation.classList.contains("show") &&
-            !navigation.contains(event.target) &&
-            !menuToggle.contains(event.target)
-        ) {
-            navigation.classList.remove("show");
-            menuToggle.setAttribute("aria-expanded", "false");
-        }
-    });
-}
+        // Fermer le menu après un clic sur une page
+        navigation.querySelectorAll("a").forEach(function (link) {
+            link.addEventListener("click", function () {
+                navigation.classList.remove("show");
+                menuToggle.setAttribute("aria-expanded", "false");
+                menuToggle.setAttribute("aria-label", "Ouvrir le menu");
+            });
+        });
 
-// ANNÉE AUTOMATIQUE DU FOOTER
-const year = document.getElementById("year");
+        // Fermer le menu en cliquant à l'extérieur
+        document.addEventListener("click", function (event) {
+            if (
+                navigation.classList.contains("show") &&
+                !navigation.contains(event.target) &&
+                !menuToggle.contains(event.target)
+            ) {
+                navigation.classList.remove("show");
+                menuToggle.setAttribute("aria-expanded", "false");
+                menuToggle.setAttribute("aria-label", "Ouvrir le menu");
+            }
+        });
+    }
 
-if (year) {
-    year.textContent = new Date().getFullYear();
-}
+    // ANNÉE AUTOMATIQUE DU PIED DE PAGE
+    const year = document.getElementById("year");
 
-// Le formulaire de contact est maintenant laissé à FormSubmit.
-// Aucun événement ne bloque son envoi.
+    if (year) {
+        year.textContent = new Date().getFullYear();
+    }
+
+});
 ```
